@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37502.11
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Groqapi2", "Groqapi2\Groqapi2.csproj", "{D0AC73A6-521E-47E3-B5B9-0AF89F95763D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GroqExample2", "GroqExample2\GroqExample2.csproj", "{FA0901A5-5E5E-4586-8977-E6887EB266EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D0AC73A6-521E-47E3-B5B9-0AF89F95763D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0AC73A6-521E-47E3-B5B9-0AF89F95763D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0AC73A6-521E-47E3-B5B9-0AF89F95763D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0AC73A6-521E-47E3-B5B9-0AF89F95763D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA0901A5-5E5E-4586-8977-E6887EB266EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA0901A5-5E5E-4586-8977-E6887EB266EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA0901A5-5E5E-4586-8977-E6887EB266EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA0901A5-5E5E-4586-8977-E6887EB266EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0099E51C-A02A-45F6-8C49-F21410217DB6}
+	EndGlobalSection
+EndGlobal

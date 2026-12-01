@@ -1,0 +1,6 @@
+@GroqExample2_HostAddress = http://localhost:5078
+
+GET {{GroqExample2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

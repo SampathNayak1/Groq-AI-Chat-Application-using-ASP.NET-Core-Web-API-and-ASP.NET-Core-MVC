@@ -1,0 +1,6 @@
+@Groqapi2_HostAddress = http://localhost:5191
+
+GET {{Groqapi2_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
