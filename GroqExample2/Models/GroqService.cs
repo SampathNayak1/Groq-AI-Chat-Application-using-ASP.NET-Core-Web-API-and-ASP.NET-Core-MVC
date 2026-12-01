@@ -15,44 +15,66 @@ namespace GroqExample2.Models
             this.sobj = sobj;
         }
 
-
         public async Task<string> AskGroq(string question)
         {
+            // Read API key from User Secrets
             var apiKey = sobj["Groq:ApiKey"];
 
-            obj.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+            // Check API key
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                throw new Exception("Groq API Key is missing!");
+            }
+
+            // Diagnostic information (never print the actual key)
+            Console.WriteLine("API Key Exists: " + !string.IsNullOrWhiteSpace(apiKey));
+            Console.WriteLine("API Key Length: " + apiKey.Length);
 
             var requestBody = new
             {
                 model = "openai/gpt-oss-120b",
-                //model = "llama-3.3-70b-versatile",
+
                 messages = new[]
                 {
-                new
-                {
-                    role = "user",
-                    content = question
-                }
-            },
+                    new
+                    {
+                        role = "user",
+                        content = question
+                    }
+                },
+
                 temperature = 0.7,
                 max_completion_tokens = 1024
             };
 
             var json = JsonSerializer.Serialize(requestBody);
 
-            var content = new StringContent(
+            using var request = new HttpRequestMessage(
+                HttpMethod.Post,
+                "https://api.groq.com/openai/v1/chat/completions");
+
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue("Bearer", apiKey.Trim());
+
+            request.Content = new StringContent(
                 json,
                 Encoding.UTF8,
                 "application/json");
 
-            var response = await obj.PostAsync(
-                "https://api.groq.com/openai/v1/chat/completions",
-                content);
+            var response = await obj.SendAsync(request);
 
             var responseJson =
                 await response.Content.ReadAsStringAsync();
 
-            response.EnsureSuccessStatusCode();
+            // Check Groq API response
+            if (!response.IsSuccessStatusCode)
+            {
+                Console.WriteLine("Groq Status: " + response.StatusCode);
+                Console.WriteLine("Groq Error: " + responseJson);
+
+                throw new Exception(
+                    $"Groq API Error: {response.StatusCode} - {responseJson}");
+            }
 
             using var document = JsonDocument.Parse(responseJson);
 
@@ -63,6 +85,4 @@ namespace GroqExample2.Models
                 .GetString() ?? "";
         }
     }
-
-}
 }

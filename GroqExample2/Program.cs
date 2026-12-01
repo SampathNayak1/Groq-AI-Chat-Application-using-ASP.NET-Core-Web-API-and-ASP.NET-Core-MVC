@@ -23,6 +23,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddHttpClient<GroqService>();
 
 
+
 var app = builder.Build();
 app.UseCors("AllowAllOrigins"); // Use the CORS policy
 

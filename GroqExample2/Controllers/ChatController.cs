@@ -5,26 +5,41 @@ namespace GroqExample2.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-
-    public class ChatController : Controller
+    public class ChatController : ControllerBase
     {
-        private readonly GroqService s;
+        private readonly GroqService _groqService;
 
-        public ChatController(GroqService s)
+        public ChatController(GroqService groqService)
         {
-            this.s = s;
+            _groqService = groqService;
         }
 
         [HttpPost("ask")]
         public async Task<IActionResult> Ask([FromBody] ChatRequest request)
         {
-            var answer = await s.AskGroq(request.Question);
-            return Ok(new { answer });
-        }
-        public class ChatRequest
-        {
-            public string Question { get; set; } = "";
-        }
+            if (string.IsNullOrWhiteSpace(request.Question))
+            {
+                return BadRequest("Please enter a question.");
+            }
 
+            try
+            {
+                var answer = await _groqService.AskGroq(request.Question);
+
+                return Ok(new { answer });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new
+                {
+                    error = ex.Message
+                });
+            }
+        }
     }
-}
+
+    public class ChatRequest
+    {
+        public string Question { get; set; } = "";
+    }
+    }

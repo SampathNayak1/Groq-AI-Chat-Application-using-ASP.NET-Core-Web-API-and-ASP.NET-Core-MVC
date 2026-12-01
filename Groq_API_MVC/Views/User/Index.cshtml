@@ -1,0 +1,33 @@
+﻿<div class="container mt-5">
+    <h2>Groq AI Chat</h2>
+    <div class="mb-3">
+        <label class="form-label">Enter your question</label>
+        <textarea id="question" class="form-control" rows="4"></textarea>
+    </div>
+    <button id="btn" class="btn btn-primary"> Ask AI </button>
+    <hr />
+
+    <h4>AI Response</h4>
+    <div id="result"
+         class="alert alert-secondary"
+         style="min-height:100px; white-space:pre-wrap;">
+        AI response will appear here...
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $("#btn").click(function () {
+                var question = $("#question").val();
+                        $.ajax({
+                            url: 'https://localhost:7299/api/Chat/ask',type: 'POST',contentType: 'application/json',data: JSON.stringify({question: question}),
+                            success: function (response) {
+                                $("#result").text(response.answer);
+                            },
+                            error: function (xhr) {
+                                $("#result").text("Error: " + xhr.responseText ); },
+                        });
+                    });
+    </script>
+}
+
